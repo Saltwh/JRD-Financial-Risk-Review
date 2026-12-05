@@ -1,0 +1,150 @@
+{
+  "schema": "audit_rule_reliability_1",
+  "seeds": [
+    17,
+    42,
+    83
+  ],
+  "group_folds": 3,
+  "full_fit_seed": 42,
+  "n_threads": 2,
+  "budgets": {
+    "B10": {
+      "mean": 10,
+      "max_rules": 50,
+      "max_active": 20
+    },
+    "B20": {
+      "mean": 20,
+      "max_rules": 100,
+      "max_active": 40
+    }
+  },
+  "ridge_alpha": 10,
+  "extra_ridge_alphas": [
+    1,
+    100
+  ],
+  "enet_l1_ratio": 0.9,
+  "enet_alpha_fractions": [
+    0.03,
+    0.1,
+    0.3
+  ],
+  "activation_gamma": 3,
+  "min_relative_gain": 1e-08,
+  "boundary_cost": 0.02,
+  "zero_tolerance": 1e-10,
+  "convergence_tol": 1e-06,
+  "max_iter": 480000,
+  "margins": {
+    "fidelity_auc": 0.005,
+    "fraud_fidelity_f1": 0.01,
+    "fidelity_macro_f1": 0.005,
+    "coverage": 0.01
+  },
+  "minimum_activation_reduction": 0.25,
+  "tie_tolerance": 1e-10,
+  "assessment": {
+    "outer_seed": 173,
+    "outer_folds": 3,
+    "inner_seeds": [
+      17,
+      42,
+      83
+    ],
+    "inner_folds": 3
+  },
+  "candidate_screen": {
+    "min_support_count": 10,
+    "min_support_fraction": 0.01,
+    "max_pool": 2000
+  },
+  "cega": {
+    "mining": {
+      "max_length": 3,
+      "confidence": 0.2,
+      "min_support_count": 10,
+      "max_candidates": 100000
+    },
+    "shap_threshold": 0.01,
+    "max_variables": 2
+  },
+  "rulefit": {
+    "tree_size": [
+      4,
+      8
+    ],
+    "alpha": [
+      0.005,
+      0.02,
+      0.1
+    ],
+    "n_estimators": 100,
+    "memory_par": 0.01,
+    "sample_fract": "default",
+    "exp_rand_tree_size": true,
+    "lin_trim_quantile": 0.025,
+    "lin_standardise": true,
+    "cv": false,
+    "max_rules": null,
+    "tree_generator": null
+  },
+  "selectors": [
+    "LOW_ACT",
+    "WORST_SEED"
+  ],
+  "ablation_sources": [
+    "CEGA_L2",
+    "TREE_L2"
+  ],
+  "ablation_support_methods": [
+    "MARGINAL",
+    "JOINT_GAIN",
+    "JOINT_COST"
+  ],
+  "ablation_balance": "uniform",
+  "ablation_weighting": [
+    "INDEPENDENT",
+    "OLS"
+  ],
+  "ols_rcond": 1e-12,
+  "bootstrap_replicates": 1000,
+  "bootstrap_seed": 42,
+  "top_k": [
+    3,
+    5,
+    10,
+    20
+  ],
+  "example_records": 5,
+  "old_references": [
+    "CEGA_ADAPTED",
+    "RIDGE10",
+    "V8_SELECTED",
+    "CART",
+    "RULEFIT_RULES"
+  ],
+  "smoke": {
+    "seeds": [
+      17
+    ],
+    "group_folds": 3,
+    "outer_folds_run": 1,
+    "windows": 1,
+    "positive_groups": 30,
+    "other_groups": 270,
+    "max_rows_per_group": 10,
+    "max_pool": 30,
+    "tree_raw_cap": 120,
+    "rulefit_n_estimators": 5,
+    "rulefit_tree_size": [
+      4
+    ],
+    "rulefit_alpha": [
+      0.02
+    ],
+    "bootstrap_replicates": 20,
+    "evaluation_rows": 400
+  }
+}

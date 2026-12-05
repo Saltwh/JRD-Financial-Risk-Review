@@ -1,0 +1,62 @@
+{
+  "dataset_id": "spain_insolvency",
+  "prefix": "ES",
+  "source": "https://zenodo.org/records/14496904",
+  "download": "https://zenodo.org/records/14496904/files/2023-BRQ_FILING_BBDD2.dta.csv?download=1",
+  "source_file": "spain_bankruptcy.csv",
+  "expected": [
+    2627,
+    154,
+    2627
+  ],
+  "features": [
+    "x1bw1",
+    "x1h",
+    "x2d",
+    "x2h",
+    "x3b",
+    "x3d",
+    "x5a",
+    "x6a",
+    "Altmanw1"
+  ],
+  "temporal_ordering": false,
+  "label_meaning": "approved reorganization among bankruptcy filers",
+  "design_description": "Three stratified company folds of insolvency proceeding outcomes.",
+  "source_sha256": "0bce3b74a5affed7787ad6f9761009a79d16226619424acfff4326ee1a440978",
+  "teacher_params": {
+    "n_estimators": 300,
+    "max_depth": 3,
+    "learning_rate": 0.05,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8,
+    "tree_method": "hist",
+    "eval_metric": "logloss",
+    "objective": "binary:logistic",
+    "random_state": 42,
+    "n_jobs": 2,
+    "device": "cpu"
+  },
+  "groups_are_entities": true,
+  "outer_group_isolation": true,
+  "folds": [
+    {
+      "id": "Fold1",
+      "input_dir": "inputs/spain_insolvency/full/Fold1"
+    },
+    {
+      "id": "Fold2",
+      "input_dir": "inputs/spain_insolvency/full/Fold2"
+    },
+    {
+      "id": "Fold3",
+      "input_dir": "inputs/spain_insolvency/full/Fold3"
+    }
+  ],
+  "smoke_folds": [
+    {
+      "id": "Fold1",
+      "input_dir": "inputs/spain_insolvency/smoke/Fold1"
+    }
+  ]
+}
